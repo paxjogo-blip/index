@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Acompanhamento de Egressos · Engenharia Agrícola</title>
+<style>
+:root{--bg:#f3f4f6;--sf:#fff;--tx:#1c232b;--mu:#667180;--bd:#dde1e6;--hd:#1f3a5f;--ac:#2f5384;--hl:#b7791f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171d;--sf:#1a212a;--tx:#e6e9ed;--mu:#97a1ae;--bd:#2b3440;--hd:#16273f;--ac:#7f9fc2;--hl:#d9a441}}
+:root[data-theme="dark"]{--bg:#12171d;--sf:#1a212a;--tx:#e6e9ed;--mu:#97a1ae;--bd:#2b3440;--hd:#16273f;--ac:#7f9fc2;--hl:#d9a441}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:10}
+header{background:var(--hd);color:#fff;padding:22px 20px 18px}
+.in{max-width:1120px;margin:0 auto}
+header small{display:block;letter-spacing:.06em;text-transform:uppercase;font-size:11px;opacity:.75}
+h1{margin:4px 0 0;font:600 22px/1.25 system-ui,sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sf);border-bottom:1px solid var(--bd)}
+nav .in{display:flex;overflow-x:auto;padding:0 12px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mu);font:inherit;font-weight:500;padding:12px 14px;cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--tx);border-bottom-color:var(--ac)}
+main{padding:20px 16px 40px}
+h2{font:600 16px system-ui,sans-serif;margin:0 0 2px}.lead{color:var(--mu);margin:0 0 16px}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));background:var(--sf);border:1px solid var(--bd);border-radius:6px;margin-bottom:20px}
+.st div{padding:14px 16px;border-right:1px solid var(--bd)}.st div:last-child{border:0}
+.st b{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}.st span{color:var(--mu);font-size:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.p{background:var(--sf);border:1px solid var(--bd);border-radius:6px;padding:14px 16px;min-width:0}
+.p h3{font-size:13.5px;font-weight:600;margin:0}.p p{margin:2px 0 10px;color:var(--mu);font-size:12px}
+.cv{position:relative;height:240px}
+.tb{width:100%;border-collapse:collapse;background:var(--sf);border:1px solid var(--bd);border-radius:6px}
+.tb td{padding:10px 14px;border-top:1px solid var(--bd);vertical-align:top}.tb tr:first-child td{border-top:0}
+.tb td:first-child{width:26%;font-weight:600}.tb .t{width:90px;color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.tb .a td:first-child{box-shadow:inset 3px 0 0 var(--hl)}
+.ft{color:var(--mu);font-size:12px;margin-top:20px;max-width:820px}
+@media(max-width:600px){.tb td:first-child{width:auto;display:block;border:0;padding-bottom:0}.tb td{display:block}.tb .t{display:none}}
+</style></head><body>
+<header><div class="in"><small>Projeto de Acompanhamento de Egressos · PAE</small><h1>Curso de Engenharia Agrícola — resultados da pesquisa com egressos</h1></div></header>
+<nav><div class="in" id="nav" role="tablist"></div></nav>
+<main><div class="in" id="v"></div></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const D={"n":184,"ufpel":102,"inst":{"UFPel":102,"UEG":16,"Outras":14,"UFV":12,"Unioeste":9,"UFLA":8,"UEM":8,"Unipampa":6,"ULBRA":5,"Unicamp":4},"g":{"Masculino":139,"Feminino":45},"pos":{"Sim":128,"Não":40,"Em andamento":16},"nivel":{"Doutorado":51,"Não fiz":38,"Especialização":31,"Mestrado Acadêmico":26,"MBA":23,"Pós-Doutorado":9,"Mestrado Profissional":6},"occ":{"Empregado(a) CLT":89,"Servidor(a) público(a)":46,"Empresário(a)":28,"Bolsista pós-grad.":8,"Autônomo(a)":6,"Desempregado(a)":5,"Aposentado(a)":2},"area":{"Outras":57,"Pós-colheita":52,"Mecanização":30,"Água e Solos":29,"Agric. Precisão/Digital":11,"Construções Rurais":5},"sal":{"Entre 9 e 20 salários mínimos":58,"Até 6 salários mínimos":47,"Entre 6 e 8 salários mínimos":44,"Prefiro não responder":18,"Acima de 20 salários mínimos":17},"sat":{"2":1,"3":3,"4":2,"5":3,"6":6,"7":20,"8":41,"9":33,"10":75},"uf":{"RS":86,"MG":17,"GO":15,"PR":13,"SP":11,"MT":8,"SC":7,"BA":7,"Exterior":5,"DF":4,"TO":2,"Outros":2,"ES":2,"MS":2,"PA":1,"RO":1,"PE":1},"apoio":{"Sim":177,"Não":7},"porque":{"Quis trabalhar assim que formado":31,"Estou em busca de pós-graduação":4,"Não tive necessidade de cursar pós-graduação":3,"Faltou oportunidade":1,"Já estava contratando e no momento não consigo conciliar":1,"O mercado de trabalho queria outras atribuições ":1,"Em andamento ":1,"Passei em concurso em outra área":1,"Gestação":1},"ano":{"1978":1,"1982":1,"1983":3,"1984":2,"1985":2,"1986":3,"1987":4,"1988":1,"1990":2,"1991":3,"1992":1,"1993":4,"1994":1,"1995":2,"1996":1,"1997":1,"1998":3,"1999":2,"2000":1,"2001":1,"2002":2,"2003":2,"2004":2,"2005":7,"2006":2,"2007":4,"2008":6,"2009":9,"2010":16,"2011":11,"2012":6,"2013":6,"2014":3,"2015":4,"2016":4,"2017":4,"2018":4,"2019":3,"2020":4,"2021":4,"2022":4,"2023":13,"2024":7,"2025":14,"2026":4},"dec":{"2010–19":61,"2020–26":50,"Até 1999":37,"2000–09":36},"satmean":8.61,"nps":{"prom":108,"neu":61,"det":15},"sat_by_sal":{"Acima de 20 salários mínimos":9.06,"Até 6 salários mínimos":7.64,"Entre 6 e 8 salários mínimos":8.82,"Entre 9 e 20 salários mínimos":9.02,"Prefiro não responder":8.94},"sat_by_area":{"Agric. Precisão/Digital":9.18,"Construções Rurais":8.8,"Mecanização":8.57,"Outras":8.28,"Pós-colheita":8.75,"Água e Solos":8.83},"sat_by_pos":{"Doutorado":9.14,"Especialização":7.94,"MBA":8.78,"Mestrado Acadêmico":8.5,"Mestrado Profissional":8.33,"Não fiz":8.29,"Pós-Doutorado":9.44},"sal_by_g":{"Feminino":{"Entre 9 e 20 salários mínimos":17,"Até 6 salários mínimos":17,"Entre 6 e 8 salários mínimos":7,"Prefiro não responder":4},"Masculino":{"Entre 9 e 20 salários mínimos":41,"Entre 6 e 8 salários mínimos":37,"Até 6 salários mínimos":30,"Acima de 20 salários mínimos":17,"Prefiro não responder":14}},"sal_by_dec":{"2000–09":{"Entre 9 e 20 salários mínimos":19,"Entre 6 e 8 salários mínimos":7,"Acima de 20 salários mínimos":5,"Até 6 salários mínimos":3,"Prefiro não responder":2},"2010–19":{"Entre 6 e 8 salários mínimos":23,"Entre 9 e 20 salários mínimos":17,"Até 6 salários mínimos":13,"Acima de 20 salários mínimos":5,"Prefiro não responder":3},"2020–26":{"Até 6 salários mínimos":30,"Entre 6 e 8 salários mínimos":10,"Prefiro não responder":9,"Entre 9 e 20 salários mínimos":1},"Até 1999":{"Entre 9 e 20 salários mínimos":21,"Acima de 20 salários mínimos":7,"Entre 6 e 8 salários mínimos":4,"Prefiro não responder":4,"Até 6 salários mínimos":1}},"sal_by_pos":{"Em andamento":{"Até 6 salários mínimos":11,"Entre 6 e 8 salários mínimos":3,"Entre 9 e 20 salários mínimos":1,"Prefiro não responder":1},"Não":{"Até 6 salários mínimos":14,"Entre 6 e 8 salários mínimos":9,"Prefiro não responder":7,"Entre 9 e 20 salários mínimos":6,"Acima de 20 salários mínimos":4},"Sim":{"Entre 9 e 20 salários mínimos":51,"Entre 6 e 8 salários mínimos":32,"Até 6 salários mínimos":22,"Acima de 20 salários mínimos":13,"Prefiro não responder":10}},"g_by_dec":{"2000–09":{"Masculino":25,"Feminino":11},"2010–19":{"Masculino":45,"Feminino":16},"2020–26":{"Masculino":39,"Feminino":11},"Até 1999":{"Masculino":30,"Feminino":7}}};
+const dk=matchMedia("(prefers-color-scheme: dark)").matches;
+const B=dk?"#7f9fc2":"#2f5384",HL=dk?"#d9a441":"#b7791f";
+const SEQ=dk?["#3d5573","#5f7fa3","#8fadcc","#c6d8ea","#e8f0f8","#9aa5b1"]:["#d5e0ec","#9db6d1","#5f86b0","#264a78","#0f2540","#9aa5b1"];
+Chart.defaults.font.family="system-ui,sans-serif";Chart.defaults.font.size=11.5;
+Chart.defaults.color=dk?"#97a1ae":"#667180";Chart.defaults.borderColor=dk?"#2b3440":"#e6e9ed";
+const lbl={id:"lbl",afterDatasetsDraw(c){if(c.config.type!=="bar"||c.options.scales.x?.stacked||c.options.noLbl)return;const x=c.ctx,h=c.options.indexAxis==="y";x.save();x.fillStyle=Chart.defaults.color;x.font="600 11px system-ui";c.getDatasetMeta(0).data.forEach((b,i)=>{const v=c.data.datasets[0].data[i],t=(""+v).replace(".",",");if(h){x.textAlign="left";x.textBaseline="middle";x.fillText(t,b.x+5,b.y)}else{x.textAlign="center";x.textBaseline="bottom";x.fillText(t,b.x,b.y-3)}});x.restore()}};
+Chart.register(lbl);
+const N=D.n,pc=(a,b)=>Math.round(100*a/b)+"%",f1=v=>(""+v).replace(".",","),sh=s=>s.replace(" salários mínimos"," SM").replace("Prefiro não responder","Não informou");
+const srt=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]);
+function bar(o,h,min){const e=Array.isArray(o)?o:srt(o);const sc={beginAtZero:true,grid:{display:true}};if(min){sc.min=min[0];sc.max=min[1];delete sc.beginAtZero}
+ return{type:"bar",data:{labels:e.map(x=>x[0]),datasets:[{data:e.map(x=>x[1]),backgroundColor:B,borderRadius:2,maxBarThickness:28}]},options:{indexAxis:h?"y":"x",layout:{padding:{right:h?26:0,top:h?0:16}},plugins:{legend:{display:false}},scales:h?{x:Object.assign({},sc),y:{grid:{display:false}}}:{y:sc,x:{grid:{display:false}}}}}}
+function dn(o){const e=srt(o);return{type:"doughnut",data:{labels:e.map(x=>x[0]),datasets:[{data:e.map(x=>x[1]),backgroundColor:SEQ,borderWidth:dk?0:2,borderColor:"#fff"}]},options:{cutout:"55%",plugins:{legend:{position:"right",labels:{boxWidth:10,font:{size:11}}},tooltip:{callbacks:{label:c=>c.label+": "+c.raw+" ("+pc(c.raw,N)+")"}}}}}}
+const SK=["Até 6 salários mínimos","Entre 6 e 8 salários mínimos","Entre 9 e 20 salários mínimos","Acima de 20 salários mínimos"];
+function stk(src,keys){return{type:"bar",data:{labels:keys,datasets:SK.map((s,i)=>({label:sh(s),backgroundColor:SEQ[i],data:keys.map(k=>{const r=src[k],t=SK.reduce((a,z)=>a+(r[z]||0),0);return t?+(100*(r[s]||0)/t).toFixed(1):0})}))},options:{scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,max:100,ticks:{callback:v=>v+"%"}}},plugins:{legend:{position:"bottom",labels:{boxWidth:10}},tooltip:{callbacks:{label:c=>c.dataset.label+": "+f1(c.raw)+"%"}}}}}}
+const mean=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[sh(k),v]);
+const DEC=["Até 1999","2000–09","2010–19","2020–26"];
+const G=(t,s,fn)=>({t,s,fn});
+const TABS=[
+["visao","Visão geral"],["perfil","Perfil"],["formacao","Formação e pós-graduação"],["trabalho","Atuação profissional"],["renda","Remuneração"],["satis","Satisfação"]];
+const SP={
+perfil:["Perfil dos egressos","Quem são e onde estão.",[
+ G("Gênero","Número de respondentes",()=>dn(D.g)),
+ G("Época de conclusão","Respondentes por década de formatura",()=>bar(DEC.map(k=>[k,D.dec[k]]))),
+ G("Estado de residência","Dez maiores",()=>bar(Object.fromEntries(srt(D.uf).slice(0,10)),true)),
+ G("Gênero por época de conclusão","Respondentes",()=>({type:"bar",data:{labels:DEC,datasets:["Masculino","Feminino"].map((g,i)=>({label:g,backgroundColor:SEQ[i?1:3],data:DEC.map(k=>D.g_by_dec[k][g]||0)}))},options:{scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true}},plugins:{legend:{position:"bottom",labels:{boxWidth:10}}}}}))]],
+formacao:["Formação e pós-graduação","Onde se formaram e como seguiram os estudos.",[
+ G("Instituição de graduação","Nomes padronizados",()=>bar(D.inst,true)),
+ G("Possui pós-graduação?","Todos os respondentes",()=>dn(D.pos)),
+ G("Maior nível cursado","Autodeclarado",()=>bar(D.nivel,true)),
+ G("Motivo de não ter cursado pós","Entre os 40 que responderam “Não”",()=>bar(Object.fromEntries(srt(D.porque).map(([k,v])=>[k.trim().length>36?k.trim().slice(0,34)+"…":k.trim(),v])),true))]],
+trabalho:["Atuação profissional","Vínculo e área de trabalho atuais.",[
+ G("Situação ocupacional","Categorias agrupadas",()=>dn(D.occ)),
+ G("Área de atuação","“Outras” reúne respostas abertas diversas",()=>bar(D.area,true))]],
+renda:["Remuneração","Faixas em salários mínimos (SM), conforme autodeclarado.",[
+ G("Distribuição por faixa","Respondentes",()=>bar(Object.fromEntries(Object.entries(D.sal).map(([k,v])=>[sh(k),v])))),
+ G("Por época de conclusão","% em cada faixa, entre quem informou",()=>stk(D.sal_by_dec,DEC)),
+ G("Por gênero","% em cada faixa, entre quem informou",()=>stk(D.sal_by_g,["Masculino","Feminino"])),
+ G("Por pós-graduação","% em cada faixa, entre quem informou",()=>stk(D.sal_by_pos,["Sim","Em andamento","Não"]))]],
+satis:["Satisfação com a profissão","Nota de 0 a 10 atribuída pelo egresso.",[
+ G("Distribuição das notas","Respondentes por nota",()=>bar(Object.entries(D.sat))),
+ G("Média por faixa de remuneração","Escala truncada em 6–10",()=>bar(mean(D.sat_by_sal),false,[6,10])),
+ G("Média por área de atuação","Escala truncada em 6–10",()=>bar(mean(D.sat_by_area),true,[6,10])),
+ G("Média por nível de pós-graduação","Escala truncada em 6–10",()=>bar(mean(D.sat_by_pos),true,[6,10]))]]};
+const Z=[
+["Satisfação alta","Nota média "+f1(D.satmean)+"; 59% atribuíram 9 ou 10 e 8% atribuíram 6 ou menos."],
+["Pós-graduação","70% possuem pós e 9% estão cursando (51 doutores e 9 pós-doutores). Entre quem não cursou, 31 de 40 preferiram entrar logo no mercado."],
+["Áreas de atuação","Pós-colheita concentra 28% dos egressos, seguida de Mecanização e Água e Solos. Agricultura digital e de precisão é pequena, com a maior nota média (9,2)."],
+["Rede de apoio","96% (177) se dispõem a colaborar com lives, palestras, visitas e projetos de pesquisa."],
+["Abrangência","47% residem no RS; há egressos em pelo menos 15 estados e 5 no exterior."],
+["Remuneração e satisfação","Quem recebe até 6 SM atribui nota média 7,6; nas demais faixas a média fica entre 8,8 e 9,1.","a"],
+["Início de carreira","Entre os 50 formados de 2020 a 2026, 30 estão na faixa de até 6 SM, o que é esperado no início da trajetória. Cabe avaliar ações de apoio à transição.","a"],
+["Diferenças de gênero","Mulheres são 24% da amostra; 38% delas estão na faixa de até 6 SM (homens: 22%) e nenhuma acima de 20 SM. Com 45 respostas femininas, a leitura é indicativa e merece aprofundamento.","a"]];
+const nav=document.getElementById("nav"),v=document.getElementById("v"),inst=[];
+nav.innerHTML=TABS.map(t=>`<button role="tab" data-t="${t[0]}">${t[1]}</button>`).join("");
+function show(id){if(!TABS.some(t=>t[0]===id))id="visao";inst.splice(0).forEach(c=>c.destroy());
+ nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===id));
+ if(id==="visao"){const S=[[N,"respondentes"],[pc(D.ufpel,N),"formados na UFPel"],[f1(D.satmean),"satisfação média"],[pc(D.pos.Sim+D.pos["Em andamento"],N),"com pós ou cursando"],[pc(D.apoio.Sim,N),"dispostos a colaborar"]];
+ v.innerHTML=`<h2>Visão geral</h2><p class="lead">Resumo dos principais resultados e pontos de atenção para o curso.</p><div class="st">${S.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div><table class="tb">${Z.map(z=>`<tr class="${z[2]||""}"><td>${z[0]}</td><td>${z[1]}</td><td class="t">${z[2]?"Atenção":"Destaque"}</td></tr>`).join("")}</table><p class="ft">Fonte: planilha de respostas do PAE (${N} respondentes). Instituição, cidade/UF, área, vínculo e ano foram padronizados a partir de respostas livres; “Outros” e “Outras” agrupam casos raros ou ambíguos. Dados pessoais de contato não são exibidos.</p>`}
+ else{const s=SP[id];v.innerHTML=`<h2>${s[0]}</h2><p class="lead">${s[1]}</p><div class="g">${s[2].map((g,i)=>`<div class="p"><h3>${g.t}</h3><p>${g.s}</p><div class="cv"><canvas id="c${i}"></canvas></div></div>`).join("")}</div>`;
+ s[2].forEach((g,i)=>inst.push(new Chart(document.getElementById("c"+i),Object.assign({options:{responsive:true,maintainAspectRatio:false}},(c=>{const o=g.fn();o.options=Object.assign({responsive:true,maintainAspectRatio:false},o.options);return o})())))) }
+ if(location.hash!=="#"+id)history.replaceState(null,"","#"+id)}
+nav.onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.t)};
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script></body></html>
